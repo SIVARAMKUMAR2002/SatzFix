@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SatzFix — German Sentence Trainer</title>
+  <meta name="theme-color" content="#2f5bea" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<main>
+  <!-- HOME: only the essentials -->
+  <section id="screen-home" class="screen active">
+    <h1>🇩🇪 Satz<span class="ac">Fix</span></h1>
+    <p class="note">Fix the sentence. Master German.</p>
+    <div class="grid3">
+      <div class="cell"><small>Attempts</small><b id="stat-attempts">0</b></div>
+      <div class="cell"><small>Accuracy</small><b id="stat-accuracy">0%</b></div>
+      <div class="cell"><small>Sessions</small><b id="stat-sessions">0</b></div>
+    </div>
+    <button id="btn-start" class="p big">▶ Start Session</button>
+    <div class="grid">
+      <button data-go="modes">📚 Modes<small id="home-modes"></small></button>
+      <button data-go="progress">📊 Progress<small>Mastery per skill</small></button>
+      <button data-go="settings">⚙️ Settings<small>GitHub sync · reset</small></button>
+    </div>
+  </section>
+
+  <!-- MODES -->
+  <section id="screen-modes" class="screen">
+    <div class="bar"><button class="back" data-go="home">← Back</button><h2>Modes</h2></div>
+    <div id="mode-grid" class="list"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="screen-progress" class="screen">
+    <div class="bar"><button class="back" data-go="home">← Back</button><h2>Progress</h2></div>
+    <div id="skill-list"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="screen-settings" class="screen">
+    <div class="bar"><button class="back" data-go="home">← Back</button><h2>Settings</h2></div>
+    <h3>GitHub sync</h3>
+    <p class="note">Optional. Saves your progress to <code>progress.json</code> in your repo so it survives a new phone or cleared browser. Create a fine-grained token with “Contents: read &amp; write” on your repo only. It stays in this browser.</p>
+    <div class="row"><label>Owner<input id="go1" autocapitalize="off" /></label><label>Repo<input id="go2" autocapitalize="off" /></label><label>Branch<input id="go3" value="main" autocapitalize="off" /></label></div>
+    <div class="row"><label>Token<input id="go4" type="password" /></label></div>
+    <div class="grid">
+      <button id="gh-save-cfg" class="p">Save settings</button>
+      <button id="gh-push">☁️ Save progress to GitHub</button>
+      <button id="gh-pull">⬇️ Load progress from GitHub</button>
+    </div>
+    <h3>Danger zone</h3>
+    <button id="btn-reset" class="danger">Reset all progress</button>
+    <p id="set-msg" class="note"></p>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="screen-practice" class="screen">
+    <div class="bar"><button id="btn-quit" class="back">✕ End</button><span id="p-progress" class="note"></span><span id="p-stars" class="stars"></span></div>
+    <div class="note"><span id="p-mode"></span> · Focus: <b id="p-skill"></b></div>
+    <h1 class="prompt">Correct this sentence:</h1>
+    <input id="answer" class="sentence-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <div id="hint-box" class="hint-box hide"></div>
+    <div id="feedback" class="feedback"></div>
+    <div class="grid">
+      <button id="btn-hint">💡 Hint</button>
+      <button id="btn-check" class="p">Check ✓</button>
+      <button id="btn-next" class="p hide"></button>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="screen-summary" class="screen">
+    <h1 id="s-title" class="center"></h1>
+    <div class="big-acc center"><span id="s-acc"></span> <small>session accuracy</small></div>
+    <div id="s-unlocks"></div>
+    <h3>Skill breakdown</h3>
+    <div id="s-skills"></div>
+    <div class="grid">
+      <button id="btn-home">🏠 Home</button>
+      <button id="btn-again" class="p">↻ Practice again</button>
+    </div>
+  </section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
